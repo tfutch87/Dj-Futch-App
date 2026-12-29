@@ -1,0 +1,50 @@
+:root {
+  --bg: #0f1115; --panel: #161920; --panel-2: #1d2129; --line: #2a2f3a;
+  --text: #e7e9ee; --muted: #8b93a3; --accent: #f5a623; --danger: #ef5b5b;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body {
+  margin: 0;
+  padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+  background: var(--bg);
+  color: var(--text);
+  font: 16px/1.4 -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif;
+}
+/* 16px inputs stop iOS zooming in when one is tapped. */
+button, input, select { font: inherit; color: inherit; min-height: 44px; border-radius: 9px; }
+button, input, select { background: var(--panel-2); border: 1px solid var(--line); padding: 8px 12px; }
+input, select { width: 100%; min-width: 0; }
+button.primary { background: var(--accent); border-color: var(--accent); color: #1a1205; font-weight: 600; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+h1 { font-size: 22px; margin: 8px 0 2px; }
+h2 { font-size: 15px; margin: 24px 0 4px; }
+.muted { color: var(--muted); }
+.error { color: var(--danger); }
+
+#login, #loading, #detail { max-width: 640px; margin: 0 auto; padding: 16px; }
+#login, #loading { display: flex; flex-direction: column; gap: 12px; padding-top: 18vh; }
+#login label { display: flex; flex-direction: column; gap: 4px; }
+
+#library { max-width: 640px; margin: 0 auto; }
+header { position: sticky; top: 0; background: var(--panel); border-bottom: 1px solid var(--line); padding: 10px 12px; }
+.filters { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; margin-top: 6px; }
+.filters select, .filters input { font-size: 16px; padding: 6px 8px; }
+.line { display: flex; justify-content: space-between; align-items: center; margin-top: 6px; gap: 8px; }
+
+.row {
+  display: flex; justify-content: space-between; align-items: center; gap: 12px;
+  padding: 9px 12px; min-height: 56px;
+  border-bottom: 1px solid var(--line);
+  color: inherit; text-decoration: none;
+}
+.row:active { background: var(--panel-2); }
+.names, .facts { display: flex; flex-direction: column; min-width: 0; }
+.names span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.facts { align-items: flex-end; flex-shrink: 0; font-size: 13px; }
+#more, #library > .signout { display: block; margin: 14px auto; }
+#detail .row { padding-left: 0; padding-right: 0; }
+dl { display: grid; grid-template-columns: max-content 1fr; gap: 4px 16px; }
+dt { color: var(--muted); }
+dd { margin: 0; }

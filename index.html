@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' https://evhwayrwcjvzqyiyythw.supabase.co; base-uri 'none'; form-action 'self'">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="DJ Futch">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black">
+  <meta name="theme-color" content="#0f1115">
+  <title>DJ Companion</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="icon-180.png">
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <form id="login" method="post" hidden>
+    <h1>DJ Companion</h1>
+    <label>Email <input id="email" type="email" autocomplete="username" required></label>
+    <label>Password <input id="password" type="password" autocomplete="current-password" required></label>
+    <button class="primary">Sign in</button>
+    <p id="login-error" class="error" role="alert"></p>
+  </form>
+
+  <div id="loading" hidden>
+    <p id="loading-note" class="muted" role="status"></p>
+    <button id="retry" class="primary" hidden>Try again</button>
+    <button class="signout">Sign out</button>
+  </div>
+
+  <main id="library" hidden>
+    <header>
+      <input id="q" type="search" placeholder="Search artist, title, album…" aria-label="Search" autocomplete="off">
+      <div class="filters">
+        <select id="family" aria-label="Genre"></select>
+        <select id="added" aria-label="Date added">
+          <option value="">Added any time</option>
+          <option value="7">Last 7 days</option>
+          <option value="30">Last 30 days</option>
+        </select>
+        <select id="sort" aria-label="Sort by">
+          <option value="artist">By artist</option>
+          <option value="title">By title</option>
+          <option value="newest">Newest first</option>
+          <option value="bpm">By BPM</option>
+          <option value="key">By key</option>
+          <option value="energy">By energy</option>
+        </select>
+        <input id="key" type="text" placeholder="Key (8A)" aria-label="Key" maxlength="8" autocapitalize="off">
+        <input id="bpm-min" type="number" inputmode="numeric" placeholder="BPM from" aria-label="Lowest BPM">
+        <input id="bpm-max" type="number" inputmode="numeric" placeholder="BPM to" aria-label="Highest BPM">
+      </div>
+      <div class="line">
+        <span id="summary" class="muted" role="status"></span>
+        <button id="recent">Recently added</button>
+      </div>
+    </header>
+    <div id="results" class="list"></div>
+    <button id="more" hidden>Show more</button>
+    <button class="signout">Sign out</button>
+  </main>
+
+  <main id="detail" hidden></main>
+</body>
+</html>
