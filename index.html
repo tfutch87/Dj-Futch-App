@@ -30,6 +30,30 @@
     <button class="signout">Sign out</button>
   </div>
 
+  <main id="capture" hidden>
+    <h1 id="capture-title">Capture</h1>
+    <form id="capture-form">
+      <textarea id="note" rows="3" placeholder="What did you hear? What's the idea?" aria-label="Note" maxlength="2000"></textarea>
+      <div id="songs"></div>
+      <p id="fit" class="muted" role="status"></p>
+      <button id="save" class="primary">Save</button>
+      <p id="saved" role="status"></p>
+    </form>
+    <button id="delete-capture" hidden>Delete idea</button>
+  </main>
+
+  <main id="ideas" hidden>
+    <p id="sync-note" class="muted" role="status"></p>
+    <button id="resign" class="signout" hidden>Sign in again</button>
+    <section id="wishes-box" hidden>
+      <h2>To get</h2>
+      <div id="wish-list" class="list"></div>
+    </section>
+    <h2>Ideas</h2>
+    <p id="ideas-empty" class="muted" hidden>Nothing captured yet.</p>
+    <div id="idea-list" class="list"></div>
+  </main>
+
   <main id="library" hidden>
     <header>
       <input id="q" type="search" placeholder="Search artist, title, album…" aria-label="Search" autocomplete="off">
@@ -63,5 +87,11 @@
   </main>
 
   <main id="detail" hidden></main>
+
+  <nav id="nav" hidden>
+    <a href="#/" data-view="capture">Capture</a>
+    <a href="#/library" data-view="library">Library</a>
+    <a href="#/ideas" data-view="ideas">Ideas</a>
+  </nav>
 </body>
 </html>
