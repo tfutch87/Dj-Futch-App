@@ -37,6 +37,7 @@
       <div id="songs"></div>
       <p id="fit" class="muted" role="status"></p>
       <button id="save" class="primary">Save</button>
+      <button id="to-mashup" type="button" hidden>Save as mashup</button>
       <p id="saved" role="status"></p>
     </form>
     <button id="delete-capture" hidden>Delete idea</button>
@@ -53,6 +54,22 @@
     <p id="ideas-empty" class="muted" hidden>Nothing captured yet.</p>
     <div id="idea-list" class="list"></div>
   </main>
+
+  <main id="sets" hidden>
+    <h2>Sets</h2>
+    <form id="new-set">
+      <input id="new-set-name" type="text" placeholder="New set name" aria-label="New set name" maxlength="120" autocomplete="off">
+      <button class="primary">Create</button>
+    </form>
+    <p id="new-set-error" class="error" role="alert"></p>
+    <p id="sets-empty" class="muted" hidden>No sets yet.</p>
+    <div id="set-list" class="list"></div>
+    <h2>Mashups</h2>
+    <p id="mashups-empty" class="muted" hidden>None yet. Save one from a track's "Goes with" list.</p>
+    <div id="mashup-list" class="list"></div>
+  </main>
+
+  <main id="playlist" hidden></main>
 
   <main id="library" hidden>
     <header>
@@ -91,6 +108,7 @@
   <nav id="nav" hidden>
     <a href="#/" data-view="capture">Capture</a>
     <a href="#/library" data-view="library">Library</a>
+    <a href="#/sets" data-view="sets">Sets</a>
     <a href="#/ideas" data-view="ideas">Ideas</a>
   </nav>
 </body>

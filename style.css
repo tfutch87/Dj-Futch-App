@@ -23,7 +23,7 @@ h2 { font-size: 15px; margin: 24px 0 4px; }
 .muted { color: var(--muted); }
 .error { color: var(--danger); }
 
-#login, #loading, #detail, #capture, #ideas { max-width: 640px; margin: 0 auto; padding: 16px; }
+#login, #loading, #detail, #capture, #ideas, #sets, #playlist { max-width: 640px; margin: 0 auto; padding: 16px; }
 #login, #loading { display: flex; flex-direction: column; gap: 12px; padding-top: 18vh; }
 #login label { display: flex; flex-direction: column; gap: 4px; }
 
@@ -49,7 +49,7 @@ dl { display: grid; grid-template-columns: max-content 1fr; gap: 4px 16px; }
 dt { color: var(--muted); }
 dd { margin: 0; }
 
-#capture, #ideas, #detail, #library { padding-bottom: 76px; }
+#capture, #ideas, #detail, #library, #sets, #playlist { padding-bottom: 76px; }
 textarea {
   font: inherit; color: inherit; width: 100%; resize: vertical;
   background: var(--panel-2); border: 1px solid var(--line); border-radius: 9px; padding: 10px 12px;
@@ -71,3 +71,25 @@ a.button {
 }
 #nav a { flex: 1; text-align: center; padding: 14px 0; color: var(--muted); text-decoration: none; }
 #nav a.active { color: var(--accent); font-weight: 600; }
+#new-set { display: flex; gap: 6px; }
+.back { display: inline-block; padding: 10px 0; color: var(--muted); text-decoration: none; }
+#sets .row, #playlist .row { padding-left: 0; padding-right: 0; }
+#playlist > button { margin-top: 24px; }
+.set-row .names { flex: 1; }
+.set-row.dragging { background: var(--panel-2); }
+/* The handle takes the touch, so the page does not scroll under a drag. */
+.handle { touch-action: none; user-select: none; -webkit-user-select: none; padding: 8px 6px; font-size: 22px; color: var(--muted); }
+.remove { flex-shrink: 0; min-width: 44px; }
+.move { font-size: 13px; padding: 4px 0 4px 34px; }
+.move.clash { color: var(--danger); }
+.move.bold { color: var(--accent); }
+.move.meant { color: var(--muted); }
+.curve { display: block; width: 100%; height: 80px; margin-top: 8px; }
+.curve polyline { fill: none; stroke-width: 2; vector-effect: non-scaling-stroke; }
+.curve .bpm { stroke: var(--accent); }
+.curve .energy { stroke: #5aa9ff; }
+.legend { margin: 2px 0 8px; font-size: 13px; }
+.legend .bpm { color: var(--accent); }
+.legend .energy { color: #5aa9ff; }
+.match { display: flex; align-items: center; gap: 8px; }
+.match .row { flex: 1; min-width: 0; }

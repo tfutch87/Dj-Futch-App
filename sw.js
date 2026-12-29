@@ -2,7 +2,7 @@
 // not handled here: see src/mobile/store.ts.
 
 const PREFIX = "djapp-shell-";  // other sites on the same address keep their caches
-const CACHE = `${PREFIX}bfee6b1779dc`;
+const CACHE = `${PREFIX}2f311b36c186`;
 const FILES = ["./","index.html","app.js","style.css","manifest.webmanifest","icon-180.png","icon-192.png","icon-512.png"];
 
 self.addEventListener("install", (event) => {
